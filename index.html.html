@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GezginRotaları | Premium Gezi & Rezervasyon Sistemi</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-light: rgba(79, 70, 229, 0.08);
+      --accent: #06b6d4;
+      --dark-bg: #090d16;
+      --card-bg: #ffffff;
+      --body-bg: #f6f9fc;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --border-color: #e2e8f0;
+      --radius-xl: 24px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.03);
+      --shadow-lg: 0 20px 40px -15px rgba(0, 0, 0, 0.05);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: var(--body-bg);
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    /* PREMIUM HEADER & NAV */
+    header {
+      background: rgba(9, 13, 22, 0.9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: white;
+      padding: 16px 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .topbar {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .brand h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      background: linear-gradient(135deg, #6366f1 0%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand p {
+      font-size: 11px;
+      color: #94a3b8;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .user-badge {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 8px 16px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    /* PREMIUM HERO SECTION */
+    .hero {
+      position: relative;
+      background: linear-gradient(rgba(9, 13, 22, 0.65), rgba(9, 13, 22, 0.85)), url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1800&q=80');
+      background-size: cover;
+      background-position: center;
+      padding: 100px 24px 140px;
+      text-align: center;
+      color: white;
+    }
+
+    .hero h2 {
+      font-size: 46px;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      margin-bottom: 12px;
+      background: linear-gradient(to right, #ffffff, #e2e8f0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #cbd5e1;
+      max-width: 600px;
+      margin: 0 auto 36px;
+      font-weight: 500;
+    }
+
+    /* FLOATING FILTER BAR */
+    .search-bar-floating {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      max-width: 1000px;
+      margin: -60px auto 0;
+      position: relative;
+      z-index: 10;
+      box-shadow: 0 30px 60px -15px rgba(9, 13, 22, 0.15);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr) auto;
+      gap: 16px;
+      align-items: flex-end;
+    }
+
+    /* STYLISH BUTTONS */
+    button {
+      padding: 12px 24px;
+      border-radius: var(--radius-md);
+      border: none;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(79, 70, 229, 0.45);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: white;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
+    }
+
+    .btn-success:hover {
+      background: #059669;
+      transform: translateY(-2px);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background: #dc2626;
+    }
+
+    .btn-warning {
+      background: var(--warning);
+      color: white;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.25);
+    }
+
+    .btn-warning:hover {
+      background: #d97706;
+      transform: translateY(-2px);
+    }
+
+    /* CONTAINER MAIN GRID */
+    .container {
+      max-width: 1340px;
+      margin: 50px auto;
+      padding: 0 24px 80px;
+    }
+
+    .grid-layout {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 36px;
+    }
+
+    /* LUXURY CARDS */
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 36px;
+    }
+
+    .card-title-area {
+      margin-bottom: 24px;
+    }
+
+    .card-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.5px;
+    }
+
+    .card-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      display: block;
+      font-weight: 500;
+    }
+
+    /* FLOATING INPUT FIELDS */
+    .input-row {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .input-field {
+      flex: 1;
+      min-width: 200px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .input-field label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .input-field input,
+    .input-field select,
+    .input-field textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid #cbd5e1;
+      outline: none;
+      background: #ffffff;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-main);
+      transition: var(--transition);
+    }
+
+    .input-field input:focus,
+    .input-field select:focus,
+    .input-field textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px var(--primary-light);
+    }
+
+    /* PREMIUM TOURS LAYOUT */
+    .tours-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    .tour-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .tour-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 30px 45px -15px rgba(0, 0, 0, 0.08);
+    }
+
+    .tour-card-img-wrapper {
+      position: relative;
+      width: 100%;
+      height: 210px;
+      overflow: hidden;
+    }
+
+    .tour-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+
+    .tour-card:hover .tour-card-img-wrapper img {
+      transform: scale(1.06);
+    }
+
+    .tour-badge-floating {
+      position: absolute;
+      top: 16px; left: 16px;
+      background: rgba(9, 13, 22, 0.75);
+      backdrop-filter: blur(8px);
+      color: white;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .tour-card-body {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .tour-card h3 {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.3px;
+    }
+
+    .tour-meta-info {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .tour-meta-info span strong {
+      color: var(--text-main);
+    }
+
+    .price-tag {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .tour-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    /* AUTH SECTION PANEL */
+    .auth-container {
+      max-width: 480px;
+      margin: 60px auto;
+    }
+
+    .tabs {
+      display: flex;
+      background: #e2e8f0;
+      padding: 6px;
+      border-radius: var(--radius-md);
+      margin-bottom: 28px;
+    }
+
+    .tab-item {
+      flex: 1;
+      text-align: center;
+      padding: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: var(--transition);
+      color: var(--text-muted);
+    }
+
+    .tab-item.active {
+      background: white;
+      color: var(--text-main);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ADVANCED ADMIN CONTROL CENTER */
+    .admin-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .stat-card {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      border-left: 5px solid var(--primary);
+    }
+
+    .stat-card.green { border-left-color: var(--success); }
+    .stat-card.orange { border-left-color: var(--warning); }
+
+    .stat-card label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.8px;
+    }
+
+    .stat-card h2 {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 8px;
+    }
+
+    /* LUXURY DATA TABLES */
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 20px;
+      background: white;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      background: #f8fafc;
+      padding: 18px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border-bottom: 2px solid var(--border-color);
+      letter-spacing: 0.5px;
+    }
+
+    td {
+      padding: 18px;
+      font-size: 14px;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #fdfdfd; }
+
+    /* STATE ALERTS */
+    .alert {
+      padding: 14px 20px;
+      border-radius: var(--radius-md);
+      margin-top: 18px;
+      font-size: 13px;
+      font-weight: 700;
+      display: none;
+    }
+    .alert.visible { display: block; }
+    .alert.success { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .alert.error { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+
+    /* ULTRA MODAL OVERLAY */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 13, 22, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2100;
+      padding: 24px;
+    }
+    .modal-overlay.active { display: flex; }
+
+    .modal-window {
+      background: white;
+      border-radius: var(--radius-xl);
+      width: 100%;
+      max-width: 700px;
+      overflow: hidden;
+      box-shadow: 0 40px 80px -20px rgba(0,0,0,0.3);
+      animation: modalSlideUp 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes modalSlideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-window img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+
+    .modal-content-area { padding: 36px; }
+
+    .empty-state {
+      padding: 50px;
+      text-align: center;
+      color: var(--text-muted);
+      border: 2px dashed var(--border-color);
+      border-radius: var(--radius-lg);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 1100px) {
+      .search-bar-floating { grid-template-columns: 1fr; margin-top: 20px; background: white; }
+      .grid-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="topbar">
+      <div class="brand" id="navBrandLogo">
+        <h1>GezginRotaları</h1>
+        <p>Premium SQLite Entegre Turizm Portalı</p>
+      </div>
+      <div class="nav-actions">
+        <div id="userBadge" class="user-badge">Misafir Profil</div>
+        <button id="navHomeBtn" class="btn-secondary">Keşfet</button>
+        <button id="navAuthBtn" class="btn-primary">Giriş Yap</button>
+        <button id="navAdminBtn" class="btn-warning hidden">Yönetim Odası</button>
+        <button id="navLogoutBtn" class="btn-danger hidden">Çıkış Yap</button>
+      </div>
+    </div>
+  </header>
+
+  <section id="heroBannerSection" class="hero">
+    <h2>Dünyayı Bizimle Keşfedin</h2>
+    <p>SQLite tabanlı akıllı veri yönetim motoruyla, hayalini kurduğunuz seyahat planları tek tıkla elinizin altında.</p>
+  </section>
+
+  <section class="container" style="margin-top: 0; margin-bottom: 0;">
+    <div class="search-bar-floating" id="floatingFilterArea">
+      <div class="input-field">
+        <label style="color: var(--text-main);">Başlangıç Tarihi</label>
+        <input type="date" id="filterStartDate">
+      </div>
+      <div class="input-field">
+        <label style="color: var(--text-main);">Bitiş Tarihi</label>
+        <input type="date" id="filterEndDate">
+      </div>
+      <div class="input-field">
+        <label style="color: var(--text-main);">Kelime / Konum Ara</label>
+        <input type="text" id="filterText" placeholder="Örn: Kapadokya, Foça...">
+      </div>
+      <div style="display: flex; gap: 8px;">
+        <button id="btnFilterTours" class="btn-primary" style="height: 48px;">Listele</button>
+        <button id="btnResetFilter" class="btn-secondary" style="height: 48px;">Sıfırla</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    
+    <section id="homeSection">
+      <div class="grid-layout">
+        
+        <div>
+          <div class="card">
+            <div class="card-title-area">
+              <h2 class="card-title">Özenle Seçilmiş Maceralar</h2>
+              <span id="activeTourCountLabel" class="card-subtitle">0 gezi grubu aktif durumda</span>
+            </div>
+            <div id="toursDisplayGrid" class="tours-grid"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card-title-area">
+              <h2 class="card-title">Hızlı Başvuru Masası</h2>
+              <span class="card-subtitle">Bilgilerinizi eksiksiz girerek anında rezervasyon listesine adınızı yazdırın</span>
+            </div>
+            
+            <form id="clientReservationForm">
+              <div class="input-row">
+                <div class="input-field">
+                  <label>Adınız</label>
+                  <input type="text" id="resFirstName" placeholder="Ad" required>
+                </div>
+                <div class="input-field">
+                  <label>Soyadınız</label>
+                  <input type="text" id="resLastName" placeholder="Soyad" required>
+                </div>
+              </div>
+              <div class="input-row">
+                <div class="input-field">
+                  <label>Telefon</label>
+                  <input type="tel" id="resPhone" placeholder="05xxxxxxxxx" required>
+                </div>
+                <div class="input-field">
+                  <label>E-posta Adresi</label>
+                  <input type="email" id="resEmail" placeholder="isim@posta.com" required>
+                </div>
+              </div>
+              <div class="input-row">
+                <div class="input-field">
+                  <label>Katılmak İstediğiniz Tur</label>
+                  <select id="resSelectedTour" required></select>
+                </div>
+                <div class="input-field">
+                  <label>Kişi Sayısı</label>
+                  <input type="number" id="resCount" min="1" value="1" required>
+                </div>
+              </div>
+              <div class="input-field" style="margin-bottom: 24px;">
+                <label>Rezervasyon Özel Notu</label>
+                <textarea id="resNote" rows="3" placeholder="Var ise ek istekleriniz, transfer detayları..."></textarea>
+              </div>
+              <button type="submit" class="btn-success" style="width: 100%; padding: 14px;">Rezervasyonu Tamamla</button>
+              <div id="clientResStatusMsg" class="alert"></div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-title-area">
+              <h2 class="card-title">Son Rezervasyon Akışı</h2>
+              <span class="card-subtitle">Sistem veri tabanına düşen son işlemler</span>
+            </div>
+            <div id="recentReservationsBox"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="authSection" class="hidden">
+      <div class="auth-container">
+        <div class="card">
+          <div class="card-title-area" style="text-align: center;">
+            <h2 class="card-title">Güvenli Erişim Protokolü</h2>
+            <span class="card-subtitle">Hesap doğrulaması ve üye kayıt operasyonları</span>
+          </div>
+          
+          <div class="tabs">
+            <div id="tabLoginBtn" class="tab-item active" onclick="switchAuthViewTab('loginFormContainer', this)">Giriş Yap</div>
+            <div id="tabRegisterBtn" class="tab-item" onclick="switchAuthViewTab('registerFormContainer', this)">Yeni Üyelik</div>
+          </div>
+
+          <div id="loginFormContainer">
+            <form id="userLoginForm">
+              <div class="input-field" style="margin-bottom: 16px;">
+                <label>E-posta Adresi</label>
+                <input type="email" id="loginEmail" required placeholder="admin@gezi.com">
+              </div>
+              <div class="input-field" style="margin-bottom: 24px;">
+                <label>Şifre</label>
+                <input type="password" id="loginPassword" required placeholder="••••••">
+              </div>
+              <button type="submit" class="btn-primary" style="width: 100%; padding: 14px;">Giriş Yap</button>
+              <div id="loginStatusMsg" class="alert"></div>
+            </form>
+          </div>
+
+          <div id="registerFormContainer" class="hidden">
+            <form id="userRegisterForm">
+              <div class="input-row">
+                <div class="input-field">
+                  <label>Ad Soyad</label>
+                  <input type="text" id="regName" placeholder="Örn: Gökmen Yılmaz" required>
+                </div>
+                <div class="input-field">
+                  <label>E-posta</label>
+                  <input type="email" id="regEmail" placeholder="ornek@posta.com" required>
+                </div>
+              </div>
+              <div class="input-row">
+                <div class="input-field">
+                  <label>Telefon</label>
+                  <input type="tel" id="regPhone" placeholder="05xxxxxxxxx" required>
+                </div>
+                <div class="input-field">
+                  <label>Güvenli Şifre</label>
+                  <input type="password" id="regPassword" placeholder="En az 6 karakter" required>
+                </div>
+              </div>
+              <button type="submit" class="btn-success" style="width: 100%; padding: 14px;">Kayıt İşlemini Tamamla</button>
+              <div id="registerStatusMsg" class="alert"></div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="adminSection" class="hidden">
+      <div class="card">
+        <div class="card-title-area">
+          <h2 class="card-title">Merkezi Sistem Yönetim Masası (Admin Panel)</h2>
+          <span class="card-subtitle">SQL veri senkronizasyonu ve SQLite tablolarının anlık takibi</span>
+        </div>
+        
+        <div class="admin-stats-grid">
+          <div class="stat-card">
+            <label>Planlanan Aktif Rotalar</label>
+            <h2 id="totalToursStat">0</h2>
+          </div>
+          <div class="stat-card green">
+            <label>Sisteme Kayıtlı Üyeler</label>
+            <h2 id="totalUsersStat">0</h2>
+          </div>
+          <div class="stat-card orange">
+            <label>Toplam Rezervasyon Başvurusu</label>
+            <h2 id="totalReservationsStat">0</h2>
+          </div>
+        </div>
+
+        <div class="card" style="background: #f8fafc; border: 1px solid var(--border-color);">
+          <h3 style="font-size: 16px; margin-bottom: 18px; font-weight: 800; color: var(--text-main);">Gezi Tanımlama & Güncelleme Modülü</h3>
+          <form id="adminTourForm">
+            <input type="hidden" id="adminTourId">
+            <div class="input-row">
+              <div class="input-field">
+                <label>Tur Adı / Başlığı</label>
+                <input type="text" id="adminTourTitle" placeholder="Hafta Sonu Sapanca Keyfi" required>
+              </div>
+              <div class="input-field">
+                <label>Hedef Bölge / Şehir</label>
+                <input type="text" id="adminTourLocation" placeholder="Sakarya" required>
+              </div>
+            </div>
+            <div class="input-row">
+              <div class="input-field">
+                <label>Turun Tarihi</label>
+                <input type="date" id="adminTourDate" required>
+              </div>
+              <div class="input-field">
+                <label>Kişi Başı Satış Fiyatı</label>
+                <input type="text" id="adminTourPrice" placeholder="3200 TL" required>
+              </div>
+            </div>
+            <div class="input-field" style="margin-bottom: 16px;">
+              <label>Tur Kapak Resmi (Görsel URL)</label>
+              <input type="text" id="adminTourImage" placeholder="https://images.unsplash.com/...">
+            </div>
+            <div class="input-field" style="margin-bottom: 24px;">
+              <label>Ayrıntılı Tur Programı Açıklaması</label>
+              <textarea id="adminTourDesc" rows="4" placeholder="Tur rotası planlaması, konaklama tesisleri ve dahili hizmetler..."></textarea>
+            </div>
+            <div style="display: flex; gap: 12px;">
+              <button type="submit" class="btn-success">Ayarları Veri Tabanına Gönder</button>
+              <button type="button" id="btnResetTourForm" class="btn-secondary">Formu Sıfırla</button>
+            </div>
+            <div id="adminTourStatusMsg" class="alert"></div>
+          </form>
+        </div>
+
+        <div style="margin-top: 40px; display: flex; flex-direction: column; gap: 48px;">
+          
+          <div>
+            <h3 style="font-size: 16px; font-weight: 800; color: var(--text-main); margin-bottom: 6px;">1. Gezi Rotaları Veri Kontrolü</h3>
+            <div id="tableAdminTours" class="table-responsive"></div>
+          </div>
+
+          <div>
+            <h3 style="font-size: 16px; font-weight: 800; color: var(--text-main); margin-bottom: 6px;">2. Alınan Rezervasyon Formları</h3>
+            <div id="tableAdminReservations" class="table-responsive"></div>
+          </div>
+
+          <div>
+            <h3 style="font-size: 16px; font-weight: 800; color: var(--text-main); margin-bottom: 6px;">3. Üye Hesap Havuzu</h3>
+            <div id="tableAdminUsers" class="table-responsive"></div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <div id="detailModalOverlay" class="modal-overlay">
+    <div class="modal-window">
+      <img id="mdImage" src="" alt="Gezi Detayı">
+      <div class="modal-content-area">
+        <h2 id="mdTitle"></h2>
+        <div style="margin: 12px 0 20px; display: flex; flex-direction: column; gap: 4px;">
+          <p id="mdLocation" style="font-size: 14px; color: var(--text-muted); font-weight: 600;"></p>
+          <p id="mdDate" style="font-size: 14px; color: var(--text-muted); font-weight: 600;"></p>
+        </div>
+        <div id="mdPrice" class="price-tag" style="margin-bottom: 18px;"></div>
+        <p id="mdDesc" style="font-size: 14px; color: #475569; line-height: 1.7; margin-bottom: 28px;"></p>
+        <div style="display: flex; gap: 12px; border-top: 1px solid var(--border-color); padding-top: 20px;">
+          <button id="mdBookBtn" class="btn-success" style="flex: 1;">Bu Turu Seç ve Forma Dön</button>
+          <button id="mdCloseBtn" class="btn-secondary">Kapat</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // GLOBAL DEĞİŞKENLER
+    const ST_KEYS = { tours: 'gezi_tours', currentUser: 'gezi_current_user', reservations: 'gezi_reservations' };
+    let globalTours = [];
+    let globalUsers = [];
+    let globalReservations = JSON.parse(localStorage.getItem(ST_KEYS.reservations)) || [];
+    let loggedUser = JSON.parse(localStorage.getItem(ST_KEYS.currentUser)) || null;
+    let selectedActiveModalTour = null;
+
+    const _ = (id) => document.getElementById(id);
+
+    // YARDIMCI FONKSİYONLAR
+    function triggerAlert(elementId, msg, type) {
+      const box = _(elementId);
+      box.textContent = msg;
+      box.className = `alert visible ${type}`;
+    }
+
+    function hideAlert(elementId) {
+      const box = _(elementId);
+      box.textContent = '';
+      box.className = 'alert';
+    }
+
+    function navigateToSection(target) {
+      _('homeSection').classList.add('hidden');
+      _('authSection').classList.add('hidden');
+      _('adminSection').classList.add('hidden');
+      _(target).classList.remove('hidden');
+      
+      if (target === 'homeSection') {
+        _('heroBannerSection').classList.remove('hidden');
+        _('floatingFilterArea').classList.remove('hidden');
+      } else {
+        _('heroBannerSection').classList.add('hidden');
+        _('floatingFilterArea').classList.add('hidden');
+      }
+    }
+
+    function refreshHeaderUI() {
+      if (loggedUser) {
+        _('userBadge').textContent = `${loggedUser.name} (${loggedUser.role.toUpperCase()})`;
+        _('navLogoutBtn').classList.remove('hidden');
+        _('navAuthBtn').classList.add('hidden');
+        if (loggedUser.role === 'admin') _('navAdminBtn').classList.remove('hidden');
+        else _('navAdminBtn').classList.add('hidden');
+      } else {
+        _('userBadge').textContent = 'Misafir Profil';
+        _('navLogoutBtn').classList.add('hidden');
+        _('navAdminBtn').classList.add('hidden');
+        _('navAuthBtn').classList.remove('hidden');
+      }
+    }
+
+    function populateTourDropdown() {
+      const dropdown = _('resSelectedTour');
+      dropdown.innerHTML = '<option value="">Tur Grubu Seçiniz...</option>';
+      globalTours.forEach(t => {
+        const op = document.createElement('option');
+        op.value = t.id;
+        op.textContent = `${t.title} - [ ${t.price} ]`;
+        dropdown.appendChild(op);
+      });
+    }
+
+    // GÖRSEL ÇİZİM FONKSİYONLARI
+    function drawTourCards(list = globalTours) {
+      const targetBox = _('toursDisplayGrid');
+      if(_('activeTourCountLabel')) _('activeTourCountLabel').textContent = `${list.length} lüks rota satışta`;
+
+      if (!list.length) {
+        targetBox.innerHTML = '<div class="empty-state">Aradığınız kriterlere uygun herhangi bir macera rotası bulunamadı.</div>';
+        return;
+      }
+
+      targetBox.innerHTML = list.map(t => `
+        <div class="tour-card">
+          <div class="tour-card-img-wrapper">
+            <span class="tour-badge-floating">${t.location}</span>
+            <img src="${t.image}" alt="${t.title}">
+          </div>
+          <div class="tour-card-body">
+            <h3>${t.title}</h3>
+            <div class="tour-meta-info">
+              <span><strong>Tarih:</strong> ${t.date}</span>
+            </div>
+            <div class="price-tag">${t.price}</div>
+            <p style="font-size: 13.5px; color: var(--text-muted); line-height: 1.5;">${(t.description || "").slice(0, 85)}...</p>
+            <div class="tour-actions">
+              <button class="btn-secondary" style="padding: 10px 14px;" onclick="viewTourDetails(${t.id})">Detayları Gör</button>
+              <button class="btn-primary" style="padding: 10px 14px; flex: 1;" onclick="chooseTourFast(${t.id})">Kayıt Ol</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // MODAL İŞLEMLERİ
+    function viewTourDetails(id) {
+      const found = globalTours.find(t => t.id === Number(id));
+      if (!found) return;
+      selectedActiveModalTour = found;
+      _('mdImage').src = found.image;
+      _('mdTitle').textContent = found.title;
+      _('mdLocation').textContent = `Bölge / Destinasyon: ${found.location}`;
+      _('mdDate').textContent = `Planlanan Çıkış Tarihi: ${found.date}`;
+      _('mdPrice').textContent = found.price;
+      _('mdDesc').textContent = found.description;
+      _('detailModalOverlay').classList.add('active');
+    }
+
+    function closeTourModalWindow() { _('detailModalOverlay').classList.remove('active'); }
+
+    function chooseTourFast(id) {
+      _('resSelectedTour').value = String(id);
+      navigateToSection('homeSection');
+      window.scrollTo({ top: 500, behavior: 'smooth' });
+    }
+
+    function autofillUserForm() {
+      if (!loggedUser) return;
+      const splitted = loggedUser.name.trim().split(' ');
+      _('resFirstName').value = splitted[0] || '';
+      _('resLastName').value = splitted.slice(1).join(' ') || '';
+      _('resPhone').value = loggedUser.phone || '';
+      _('resEmail').value = loggedUser.email || '';
+    }
+
+    function switchAuthViewTab(containerId, activeTabButton) {
+      _('loginFormContainer').classList.add('hidden');
+      _('registerFormContainer').classList.add('hidden');
+      _('tabLoginBtn').classList.remove('active');
+      _('tabRegisterBtn').classList.remove('active');
+      
+      _(containerId).classList.remove('hidden');
+      activeTabButton.classList.add('active');
+    }
+
+    // --- SİLME (DELETE) FONKSİYONLARI ---
+    async function deleteTour(id) {
+        if (!loggedUser || loggedUser.role !== 'admin') return alert('Yetkiniz yok!');
+        if (!confirm('Bu turu kalıcı olarak silmek istediğinize emin misiniz?')) return;
+
+        try {
+            const res = await fetch(`http://localhost:3000/api/tours/${id}`, { method: 'DELETE' });
+            if (res.ok) {
+                alert('Tur başarıyla silindi.');
+                fetchToursFromSQLDatabase(); // Listeyi yenile
+            } else alert('Silme başarısız!');
+        } catch (err) { alert('Sunucuya ulaşılamıyor.'); }
+    }
+
+    async function deleteUser(id) {
+        if (!loggedUser || loggedUser.role !== 'admin') return alert('Yetkiniz yok!');
+        if (id === loggedUser.id) return alert('Kendi admin hesabınızı silemezsiniz!');
+        if (!confirm('Bu üyeyi sistemden silmek istediğinize emin misiniz?')) return;
+
+        try {
+            const res = await fetch(`http://localhost:3000/api/users/${id}`, { method: 'DELETE' });
+            if (res.ok) {
+                alert('Üye başarıyla silindi.');
+                fetchUsersFromSQLDatabase(); // Listeyi yenile
+            } else alert('Silme başarısız!');
+        } catch (err) { alert('Sunucuya ulaşılamıyor.'); }
+    }
+
+    // BACKEND (FETCH) SUNUCU ENTEGRASYONLARI
+    async function fetchToursFromSQLDatabase() {
+        try {
+            const response = await fetch('http://localhost:3000/api/tours');
+            if (!response.ok) return;
+            globalTours = await response.json();
+            
+            drawTourCards(globalTours);
+            drawAdminDashboardTours();
+            populateTourDropdown();
+            refreshDashboardStats();
+        } catch (err) { console.error("Veri çekme hatası:", err); }
+    }
+
+    async function fetchUsersFromSQLDatabase() {
+        if (!loggedUser || loggedUser.role !== 'admin') return;
+        try {
+            const response = await fetch('http://localhost:3000/api/users');
+            if (!response.ok) return;
+            globalUsers = await response.json();
+            
+            drawAdminDashboardUsers();
+            refreshDashboardStats();
+        } catch (err) { console.error("Üye verisi çekilemedi:", err); }
+    }
+
+    async function executeLogin(e) {
+      e.preventDefault();
+      
+      const email = _('loginEmail').value.trim().toLowerCase();
+      const password = _('loginPassword').value.trim();
+
+      try {
+        const res = await fetch('http://localhost:3000/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+
+        if (!res.ok) return triggerAlert('loginStatusMsg', data.message || 'Hatalı giriş.', 'error');
+
+        loggedUser = data.user;
+        localStorage.setItem(ST_KEYS.currentUser, JSON.stringify(loggedUser));
+        
+        refreshHeaderUI();
+        autofillUserForm();
+        triggerAlert('loginStatusMsg', 'Giriş yapıldı!', 'success');
+        
+        setTimeout(() => {
+          navigateToSection('homeSection');
+          hideAlert('loginStatusMsg');
+          _('userLoginForm').reset();
+          if (loggedUser.role === 'admin') {
+              navigateToSection('adminSection');
+              fetchUsersFromSQLDatabase(); // Adminse üyeleri çek
+          }
+        }, 700);
+      } catch (err) { triggerAlert('loginStatusMsg', 'Sunucu kapalı!', 'error'); }
+    }
+
+    async function executeRegister(e) {
+      e.preventDefault();
+      
+      const tourData = {
+          name: _('regName').value.trim(),
+          email: _('regEmail').value.trim().toLowerCase(),
+          phone: _('regPhone').value.trim(),
+          password: _('regPassword').value.trim()
+      };
+
+      try {
+        const res = await fetch('http://localhost:3000/api/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(tourData)
+        });
+        
+        if (!res.ok) return triggerAlert('registerStatusMsg', 'Kayıt başarısız, e-posta kullanılıyor olabilir.', 'error');
+
+        triggerAlert('registerStatusMsg', 'Kayıt başarılı! Giriş yapabilirsiniz.', 'success');
+        _('userRegisterForm').reset();
+        setTimeout(() => switchAuthViewTab('loginFormContainer', _('tabLoginBtn')), 1500);
+
+      } catch (err) { triggerAlert('registerStatusMsg', 'Bağlantı hatası.', 'error'); }
+    }
+
+    async function processAdminTourFormSubmit(e) {
+        e.preventDefault();
+        
+        const tourData = {
+            title: _('adminTourTitle').value,
+            location: _('adminTourLocation').value,
+            date: _('adminTourDate').value,
+            price: _('adminTourPrice').value,
+            image: _('adminTourImage').value,
+            description: _('adminTourDesc').value
+        };
+
+        try {
+            const res = await fetch('http://localhost:3000/api/tours', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(tourData)
+            });
+            
+            if (res.ok) {
+                triggerAlert('adminTourStatusMsg', 'Tur kaydedildi!', 'success');
+                _('adminTourForm').reset();
+                fetchToursFromSQLDatabase();
+            }
+        } catch (err) { triggerAlert('adminTourStatusMsg', 'Bağlantı koptu!', 'error'); }
+    }
+
+    function processClientReservation(e) {
+      e.preventDefault();
+      
+      if (!loggedUser) {
+        triggerAlert('clientResStatusMsg', 'Giriş yapmalısınız.', 'error');
+        return navigateToSection('authSection');
+      }
+
+      const tId = Number(_('resSelectedTour').value);
+      const matchTour = globalTours.find(t => t.id === tId);
+      
+      if (!matchTour) return triggerAlert('clientResStatusMsg', 'Geçerli tur seçin.', 'error');
+
+      globalReservations.push({
+        id: Date.now(),
+        userId: loggedUser.id,
+        firstName: _('resFirstName').value.trim(),
+        lastName: _('resLastName').value.trim(),
+        phone: _('resPhone').value.trim(),
+        email: _('resEmail').value.trim(),
+        personCount: Number(_('resCount').value),
+        tourTitle: matchTour.title,
+        createdAt: new Date().toLocaleDateString('tr-TR')
+      });
+      localStorage.setItem(ST_KEYS.reservations, JSON.stringify(globalReservations));
+      
+      drawRecentReservations();
+      drawAdminDashboardReservations();
+      refreshDashboardStats();
+      triggerAlert('clientResStatusMsg', 'Rezervasyon alındı!', 'success');
+      _('clientReservationForm').reset();
+    }
+
+    function executeLogout() {
+      loggedUser = null;
+      localStorage.removeItem(ST_KEYS.currentUser);
+      refreshHeaderUI();
+      navigateToSection('homeSection');
+    }
+
+    // YÖNETİCİ PANELİ KONTROLLERİ (ÇİZİMLER)
+    function refreshDashboardStats() {
+      if(_('totalToursStat')) _('totalToursStat').textContent = globalTours.length;
+      if(_('totalUsersStat')) _('totalUsersStat').textContent = globalUsers.length;
+      if(_('totalReservationsStat')) _('totalReservationsStat').textContent = globalReservations.length;
+    }
+
+    function drawAdminDashboardTours() {
+      const box = _('tableAdminTours');
+      if (!globalTours.length) {
+        box.innerHTML = '<div class="empty-state">Sistemde hiçbir gezi planı yüklü değil.</div>';
+        return;
+      }
+      box.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Tur Adı</th>
+              <th>Lokasyon</th>
+              <th>Tarih</th>
+              <th>Fiyat</th>
+              <th>İşlem</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${globalTours.map(t => `
+              <tr>
+                <td style="font-weight:700; color:var(--text-main);">${t.title}</td>
+                <td>${t.location}</td>
+                <td>${t.date}</td>
+                <td style="color:var(--primary); font-weight:800;">${t.price}</td>
+                <td><button class="btn-danger" style="padding: 6px 12px; font-size: 12px;" onclick="deleteTour(${t.id})">Sil</button></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function drawAdminDashboardUsers() {
+      const box = _('tableAdminUsers');
+      if (!globalUsers.length) {
+        box.innerHTML = '<div class="empty-state">Kayıtlı üye profili bulunmuyor.</div>';
+        return;
+      }
+      box.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Tam Adı</th>
+              <th>E-posta</th>
+              <th>Hesap Rolü</th>
+              <th>İşlem</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${globalUsers.map(u => `
+              <tr>
+                <td style="font-weight:700;">${u.name}</td>
+                <td>${u.email}</td>
+                <td><span style="background:${u.role==='admin'?'#fef3c7':'#f1f5f9'}; color:${u.role==='admin'?'#d97706':'#475569'}; padding:4px 10px; border-radius:6px; font-size:11px; font-weight:800;">${u.role.toUpperCase()}</span></td>
+                <td><button class="btn-danger" style="padding: 6px 12px; font-size: 12px;" onclick="deleteUser(${u.id})">Sil</button></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function drawAdminDashboardReservations() {
+      const box = _('tableAdminReservations');
+      if (!globalReservations.length) {
+        box.innerHTML = '<div class="empty-state">Başvuru formu gelmedi.</div>';
+        return;
+      }
+      box.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Müşteri Bilgisi</th>
+              <th>Seçilen Tur</th>
+              <th>İrtibat</th>
+              <th>Kişi Sayısı</th>
+              <th>Kayıt Tarihi</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${globalReservations.map(r => `
+              <tr>
+                <td style="font-weight:700;">${r.firstName} ${r.lastName}</td>
+                <td>${r.tourTitle}</td>
+                <td>${r.phone}<br><small style="color:var(--text-muted);">${r.email}</small></td>
+                <td><span style="background:var(--primary-light); color:var(--primary); padding:4px 8px; border-radius:6px; font-weight:700;">${r.personCount} Kişi</span></td>
+                <td style="font-size:12px; color:var(--text-muted);">${r.createdAt}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function drawRecentReservations() {
+      const box = _('recentReservationsBox');
+      if (!globalReservations.length) {
+        box.innerHTML = '<div class="empty-state">Onaylanmış başvuru bulunmuyor.</div>';
+        return;
+      }
+      const topRows = [...globalReservations].slice(-3).reverse();
+      box.innerHTML = topRows.map(r => `
+        <div style="border: 1px solid var(--border-color); background: #fafafa; padding: 14px; border-radius: var(--radius-md); margin-bottom: 12px; box-shadow: var(--shadow-sm);">
+          <span style="font-weight: 700; font-size: 14px; color: var(--text-main);">${r.firstName} ${r.lastName}</span>
+          <div style="font-size: 12px; color: var(--text-muted); margin-top: 3px;">Tur: ${r.tourTitle}</div>
+          <div style="font-size: 11px; color: var(--primary); font-weight: 700; margin-top: 3px;">${r.createdAt} / ${r.personCount} Yolcu</div>
+        </div>
+      `).join('');
+    }
+
+    function clearAdminTourForm() {
+      _('adminTourId').value = '';
+      _('adminTourForm').reset();
+      hideAlert('adminTourStatusMsg');
+    }
+
+    // EVENT LISTENERS VE BAŞLATICILAR
+    function attachSystemEvents() {
+      _('clientReservationForm').addEventListener('submit', processClientReservation);
+      _('userRegisterForm').addEventListener('submit', executeRegister);
+      _('userLoginForm').addEventListener('submit', executeLogin);
+      _('adminTourForm').addEventListener('submit', processAdminTourFormSubmit);
+      _('btnResetTourForm').addEventListener('click', clearAdminTourForm);
+      _('navLogoutBtn').addEventListener('click', executeLogout);
+
+      _('navHomeBtn').addEventListener('click', () => navigateToSection('homeSection'));
+      _('navBrandLogo').addEventListener('click', () => navigateToSection('homeSection'));
+      _('navAuthBtn').addEventListener('click', () => navigateToSection('authSection'));
+      _('navAdminBtn').addEventListener('click', () => {
+        if (loggedUser?.role === 'admin') navigateToSection('adminSection');
+      });
+
+      _('mdCloseBtn').addEventListener('click', closeTourModalWindow);
+      _('detailModalOverlay').addEventListener('click', (e) => {
+        if (e.target.id === 'detailModalOverlay') closeTourModalWindow();
+      });
+      _('mdBookBtn').addEventListener('click', () => {
+        if (selectedActiveModalTour) {
+          chooseTourFast(selectedActiveModalTour.id);
+          closeTourModalWindow();
+        }
+      });
+    }
+
+    async function runApplicationEngine() {
+      refreshHeaderUI();
+      attachSystemEvents();
+      
+      await fetchToursFromSQLDatabase();
+      if (loggedUser && loggedUser.role === 'admin') await fetchUsersFromSQLDatabase();
+      
+      drawRecentReservations();
+      drawAdminDashboardReservations();
+      
+      if (loggedUser) autofillUserForm();
+    }
+
+    document.addEventListener('DOMContentLoaded', runApplicationEngine);
+  </script>
+</body>
+</html>
